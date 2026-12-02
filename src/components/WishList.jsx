@@ -1,49 +1,34 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { useWishStore } from '../context/wish/WishContext'
 import WishItem from './WishItem'
 import './WishList.css'
 
-const WishList = ({ wishs, onUpdate,onDelete }) => {
-    const [search, setSearch] = useState('')
+const WishList = () => {
+  const { wishes } = useWishStore()
+  const [search, setSearch] = useState('')
 
-    const onChangeSearch = (e) => {
-        setSearch(e.target.value)
-    }
+  const filteredWishes = wishes.filter(wish =>
+    wish.content.toLowerCase().includes(search.toLowerCase())
+  )
 
-    const filteredData = () => {
-        if (search === '') {
-            return wishs
-        }
+  return (
+    <div className='WishList'>
+      <h4>List</h4>
 
-        return wishs.filter((wish) =>
-            wish.content
-                .toLowerCase()
-                .includes(search.toLowerCase())
-        )
-    }
+      <input
+        type='text'
+        placeholder='검색어를 입력하세요.'
+        value={search}
+        onChange={e => setSearch(e.target.value)}
+      />
 
-    const filteredwishs = filteredData()
-
-    return (
-        <div className='WishList'>
-            <h4>List</h4>
-            <input
-                type="text"
-                value={search}
-                onChange={onChangeSearch}
-                placeholder='검색어를 입력하세요.'
-            />
-            <div className="wishs-wrapper">
-                {filteredwishs.map((wish) => (
-                    <WishItem
-                        key={wish.id}
-                        {...wish}
-                        onUpdate={onUpdate}
-                        onDelete={onDelete}
-                    />
-                ))}
-            </div>
-        </div>
-    )
+      <div className='wishs-wrapper'>
+        {filteredWishes.map(wish => (
+          <WishItem key={wish.id} {...wish} />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export default WishList

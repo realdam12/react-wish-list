@@ -1,7 +1,10 @@
-import React from 'react'
+import { useWishStore } from '../context/wish/WishContext'
 import './Header.css'
 
-const Header = ({ doneCount }) => {
+const Header = () => {
+  const { wishes } = useWishStore()
+  const doneCount = wishes.filter(wish => wish.isDone).length
+
   return (
     <header className='Header'>
       <h3>Wish List 📝</h3>
