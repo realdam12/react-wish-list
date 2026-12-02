@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-bottom: 8px;
+    padding-block: 8px;
     border-bottom: 1px solid rgb(240, 240, 240);
 }
 

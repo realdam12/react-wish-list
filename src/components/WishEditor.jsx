@@ -1,44 +1,57 @@
-import React, { useState, useRef } from 'react'
+import { useRef, useState } from 'react'
+import { useWishStore } from '../context/wish/WishContext'
 import './WishEditor.css'
 
-const WishEditor = ({ onCreate }) => {
+const WishEditor = () => {
+  const { createWish } = useWishStore()
+  const [content, setContent] = useState('')
+  const [tagInput, setTagInput] = useState('')
+  const inputRef = useRef(null)
 
-    const [content, setContent] = useState('')
-    const inputRef = useRef()
+  const onSubmit = e => {
+    e.preventDefault()
 
-    const onChangeContent = (e) => {
-        setContent(e.target.value)
+    if (!content.trim()) {
+      inputRef.current.focus()
+      return
     }
 
-    const onKeyDown=(e)=>{
-        if(e.keyCode==13){
-            onSubmit()
-        }
-    }
+    const tags = tagInput
+      .split(',')
+      .map(tag => tag.trim().replace(/^#+/, '').trim())
+      .filter(Boolean)
 
-    const onSubmit = () => {
-        if (content === '') {
-            inputRef.current.focus()
-            return
-        }
+    createWish(content, [...new Set(tags)])
 
-        onCreate(content)
-        setContent('')
-    }
+    setContent('')
+    setTagInput('')
+    inputRef.current.focus()
+  }
 
-    return (
-        <div className='Editor'>
-            <input
-                type="text"
-                placeholder='새로운 Wish...'
-                ref={inputRef}
-                value={content}
-                onChange={onChangeContent}
-                onKeyDown={onKeyDown}
-            />
-            <button onClick={onSubmit}>추가</button>
-        </div>
-    )
+  return (
+    <form className='Editor' onSubmit={onSubmit}>
+      <div style={{ display: 'grid', gap: '8px', flex: 1 }}>
+        <input
+          ref={inputRef}
+          type='text'
+          aria-label='위시 내용'
+          placeholder='새로운 Wish...'
+          value={content}
+          onChange={e => setContent(e.target.value)}
+        />
+
+        <input
+          type='text'
+          aria-label='위시 태그'
+          placeholder='태그 입력 (선택) · 예: 여행, 일본, 카페'
+          value={tagInput}
+          onChange={e => setTagInput(e.target.value)}
+        />
+      </div>
+
+      <button type='submit'>추가</button>
+    </form>
+  )
 }
 
 export default WishEditor
