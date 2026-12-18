@@ -1,20 +1,25 @@
-.Editor{
-    display: flex;
-    gap: 10px;
+.Editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px;
+  column-gap: 10px;
+  row-gap: 6px;
 }
 
-.Editor input{
-    flex: 1;
-    padding: 10px;
-    border: 1px solid rgb(220 220 220 );
-    border-radius: 5px;
+.Editor > input {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #dcdcdc;
+  border-radius: 5px;
 }
 
-.Editor button {
-    cursor: pointer;
-    width: 80px;
-    border: none;
-    background-color: #38608f;
-    border-radius: 5px;
-    color: #fff;
+.Editor > button {
+  cursor: pointer;
+  border: none;
+  background-color: #38608f;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.Editor > .TagInput {
+  grid-column: 1;
 }

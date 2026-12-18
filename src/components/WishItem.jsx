@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useWishStore } from '../context/wish/WishContext'
+import TagInput from './TagInput'
+import useTags from './useTags'
 import WishTag from './WishTag'
 import './WishItem.css'
 
@@ -17,35 +19,30 @@ const WishItem = ({ id, isDone, content, date, tags = [] }) => {
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
   const [editDate, setEditDate] = useState(toInputDate(date))
-  const [editTags, setEditTags] = useState(tags.join(', '))
+  const editor = useTags()
 
   const onClickUpdate = () => {
     if (!isEdit) {
       setEditContent(content)
       setEditDate(toInputDate(date))
-      setEditTags(tags.join(', '))
+      editor.reset(tags)
       setIsEdit(true)
       return
     }
 
     if (!editContent.trim() || !editDate) return
 
-    const tagList = editTags
-      .split(',')
-      .map(tag => tag.trim().replace(/^#+/, '').trim())
-      .filter(Boolean)
-
     updateWish(id, {
       content: editContent.trim(),
       date: new Date(`${editDate}T00:00:00`).getTime(),
-      tags: [...new Set(tagList)],
+      tags: editor.value,
     })
 
     setIsEdit(false)
   }
 
   return (
-    <div className={`WishItem ${isDone ? 'isDone' : ''}`}>
+    <div className={`WishItem ${isDone && !isEdit ? 'isDone' : ''}`}>
       <input
         type='checkbox'
         checked={isDone}
@@ -63,14 +60,7 @@ const WishItem = ({ id, isDone, content, date, tags = [] }) => {
                 value={editContent}
                 onChange={e => setEditContent(e.target.value)}
               />
-              <input
-                type='text'
-                className='tag-input'
-                aria-label='위시 태그'
-                placeholder='태그를 쉼표로 구분해 입력해줘'
-                value={editTags}
-                onChange={e => setEditTags(e.target.value)}
-              />
+              <TagInput editor={editor} />
             </>
           ) : (
             <>

@@ -1,64 +1,121 @@
 .WishItem {
-    display: flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 136px;
     align-items: center;
-    gap: 12px;
-    padding-block: 8px;
-    border-bottom: 1px solid rgb(240, 240, 240);
+    column-gap: 14px;
+    min-height: 100px;
+    padding-left: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    box-shadow: 0 3px 8px rgb(32 52 97 / 7%);
+}
+
+/* 티켓 양쪽 중앙에 반원 홈 만들기 */
+.WishItem::before,
+.WishItem::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    width: 8px;
+    height: 14px;
+    background: var(--page);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.WishItem::before {
+    left: -1px;
+    border-radius: 0 10px 10px 0;
+    border: 1px solid var(--line);
+    border-left: 0;
+}
+
+.WishItem::after {
+    right: -1px;
+    border-radius: 10px 0 0 10px;
 }
 
 .WishItem input[type='checkbox'] {
-    flex-shrink: 0;
     width: 18px;
     height: 18px;
-    accent-color: #38608f;
+    margin: 0;
+    accent-color: var(--blue);
     cursor: pointer;
 }
 
 .WishItem .main-wrap {
-    flex: 1;
     min-width: 0;
+    padding-block: 16px;
 }
 
 .WishItem .content-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    display: grid;
+    gap: 7px;
 }
 
 .WishItem .content {
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 700;
     overflow-wrap: anywhere;
 }
 
+.WishItem.isDone{
+    color: rgb(145, 145, 145);
+    border: 1px solid rgb(219, 219, 219);
+    text-decoration:line-through;
+    background-color: #f3f3f3;
+}
 
 
 .WishItem .btn-wrap {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 8px;
-    margin-left: auto;
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 8px 4px;
+    padding: 12px;
+    background: var(--blue);
+    border-left: 2px dashed #bbc9ed;
+    border-radius: 0 8px 8px 0;
 }
 
 .WishItem .date {
-    margin: 0;
-    color: gray;
-    font-size: 14px;
-    white-space: nowrap;
+    grid-column: 1 / -1;
+    min-width: 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
 }
 
 .WishItem .btn-wrap button {
-    padding: 5px 10px;
-    border: none;
-    border-radius: 5px;
+    min-height: 28px;
+    padding: 3px;
     color: #fff;
-    font-size: 14px;
-    cursor: pointer;
+    background: transparent;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 5px;
+    font-size: 12px;
 }
 
-.WishItem .updateBtn {
-    background-color: rgb(95, 180, 119);
+.WishItem .btn-wrap button:hover {
+    background: rgb(255 255 255 / 18%);
 }
 
-.WishItem .deleteBtn {
-    background-color: rgb(219, 90, 67);
+.WishItem .content-wrap input,
+.WishItem input.date {
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 13px;
 }

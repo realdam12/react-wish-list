@@ -1,7 +1,24 @@
-.Header h1{
-    color: #38608f
+.Header {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--ink);
 }
 
-strong {
-    color: rgb(255, 127, 21);
+.Header h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(32px, 6vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.Header h1 {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.Header strong {
+  color: var(--blue);
+  font-weight: 800;
 }
