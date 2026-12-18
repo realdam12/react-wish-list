@@ -1,121 +1,126 @@
 .WishItem {
-    position: relative;
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr) 136px;
-    align-items: center;
-    column-gap: 14px;
-    min-height: 100px;
-    padding-left: 20px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 9px;
-    box-shadow: 0 3px 8px rgb(32 52 97 / 7%);
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 136px;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 100px;
+  padding-left: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 3px 8px rgb(32 52 97 / 7%);
 }
 
 /* 티켓 양쪽 중앙에 반원 홈 만들기 */
 .WishItem::before,
 .WishItem::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    z-index: 1;
-    width: 8px;
-    height: 14px;
-    background: var(--page);
-    transform: translateY(-50%);
-    pointer-events: none;
+  content: '';
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 8px;
+  height: 14px;
+  background: var(--page);
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .WishItem::before {
-    left: -1px;
-    border-radius: 0 10px 10px 0;
-    border: 1px solid var(--line);
-    border-left: 0;
+  left: -1px;
+  border-radius: 0 10px 10px 0;
+  border: 1px solid var(--line);
+  border-left: 0;
 }
 
 .WishItem::after {
-    right: -1px;
-    border-radius: 10px 0 0 10px;
+  right: -1px;
+  border-radius: 10px 0 0 10px;
 }
 
 .WishItem input[type='checkbox'] {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    accent-color: var(--blue);
-    cursor: pointer;
-}
-
-.WishItem .main-wrap {
-    min-width: 0;
-    padding-block: 16px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
 }
 
 .WishItem .content-wrap {
-    display: grid;
-    gap: 7px;
+  min-width: 0;
+  padding-block: 16px;
+  display: grid;
+  gap: 7px;
 }
 
-.WishItem .content {
-    color: var(--ink);
-    font-size: 17px;
-    line-height: 1.4;
-    font-weight: 700;
-    overflow-wrap: anywhere;
+.WishItem div.content {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-.WishItem.isDone{
-    color: rgb(145, 145, 145);
-    border: 1px solid rgb(219, 219, 219);
-    text-decoration:line-through;
-    background-color: #f3f3f3;
+.WishItem.isDone {
+  color: rgb(145, 145, 145);
+  border: 1px solid rgb(219, 219, 219);
+  text-decoration: line-through;
+  background-color: #f3f3f3;
 }
-
 
 .WishItem .btn-wrap {
-    align-self: stretch;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-content: center;
-    gap: 8px 4px;
-    padding: 12px;
-    background: var(--blue);
-    border-left: 2px dashed #bbc9ed;
-    border-radius: 0 8px 8px 0;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 8px 4px;
+  padding: 12px;
+  background: var(--blue);
+  border-left: 2px dashed #bbc9ed;
+  border-radius: 0 8px 8px 0;
 }
 
 .WishItem .date {
-    grid-column: 1 / -1;
-    min-width: 0;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
+  grid-column: 1 / -1;
+  min-width: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 .WishItem .btn-wrap button {
-    min-height: 28px;
-    padding: 3px;
-    color: #fff;
-    background: transparent;
-    border: 1px solid rgb(255 255 255 / 55%);
-    border-radius: 5px;
-    font-size: 12px;
+  min-height: 28px;
+  padding: 3px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 5px;
+  font-size: 12px;
 }
 
 .WishItem .btn-wrap button:hover {
-    background: rgb(255 255 255 / 18%);
+  background: rgb(255 255 255 / 18%);
 }
 
 .WishItem .content-wrap > input,
 .WishItem input.date {
-    width: 100%;
-    min-width: 0;
-    padding: 6px;
-    color: var(--ink);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    font-size: 13px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.WishItem input.content,
+.WishItem input.date {
+  outline: none;
+}
+
+.WishItem input.content:focus,
+.WishItem input.date:focus {
+  color: var(--tag-blue);
 }

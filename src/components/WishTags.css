@@ -1,14 +1,14 @@
-.TagInput {
+.WishTags {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 5px;
   min-width: 0;
   font-size: 13px;
-  color: #38608f;
+  color: var(--tag-blue);
 }
 
-.TagInput button {
+.WishTags button {
   background: transparent;
   border: none;
   border-radius: 0;
@@ -26,8 +26,6 @@
   padding: 5px 12px;
   border-radius: 16px;
   background-color: #f0f8ff;
-  color: #38608f;
-  line-height: 1.4;
 }
 
 .tag-chip span {
@@ -35,7 +33,6 @@
 }
 
 .tag-chip button {
-  cursor: pointer;
   line-height: 1;
   opacity: 0.6;
 }
@@ -45,31 +42,29 @@
   opacity: 1;
 }
 
+.WishTags:has(.tag-add) .tag-chip {
+  line-height: 1.4;
+}
 .tag-draft {
   min-width: 0;
   cursor: text;
 }
-.tag-draft:not(.active) {
-  cursor: pointer;
-  padding: 5px 4px;
-  color: #767676;
-}
-
 .tag-sizer {
-  display: inline-grid;
-  min-width: 1px;
+  position: relative;
+  min-width: 0;
 }
 
 .tag-sizer::after {
   content: attr(data-value);
-  grid-area: 1 / 1;
+  padding-right: 2px;
   visibility: hidden;
   white-space: pre;
 }
 
-.TagInput .tag-draft .tag-sizer input {
-    cursor: pointer;
-  grid-area: 1 / 1;
+.tag-sizer input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -83,33 +78,16 @@
   font: inherit;
 }
 
-
-
-.TagInput .tag-add {
+.WishTags .tag-add {
   padding: 8px 12px;
   color: #767676;
   font-size: 14px;
-  cursor: pointer;
 }
 
-.TagInput .tag-add:hover {
-  color: #38608f;
+.WishTags .tag-chip + .tag-add {
+  padding-left: 0;
 }
 
-.WishItem input.content,
-.WishItem input.date {
-  min-width: 0;
-  border: none;
-  padding: 0;
-  background: transparent;
-  outline: none;
-}
-
-.WishItem input.content {
-  font: inherit;
-}
-
-.WishItem input.content:focus,
-.WishItem input.date:focus {
-  color: #38608f;
+.WishTags .tag-add:hover {
+  color: var(--tag-blue);
 }

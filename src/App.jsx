@@ -5,7 +5,7 @@ import WishList from './components/WishList'
 
 function App() {
   return (
-    <div className='App'>
+    <div className="App">
       <Header />
       <WishEditor />
       <WishList />

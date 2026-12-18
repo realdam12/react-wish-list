@@ -1,28 +1,28 @@
-import { ACTIONS } from './actions.js'
+export function wishReducer(state, action) {
+  const { wishes, nextId } = state
 
-export function wishReducer(wishes, action) {
   switch (action.type) {
-    case ACTIONS.CREATE:
-      return [action.wish, ...wishes]
+    case 'CREATE': {
+      const { content, tags, date } = action
+      const wish = { id: nextId, content, tags, date, isDone: false }
+      return { wishes: [wish, ...wishes], nextId: nextId + 1 }
+    }
 
-    case ACTIONS.TOGGLE:
-      return wishes.map(wish =>
-        wish.id === action.id
-          ? { ...wish, isDone: !wish.isDone }
-          : wish
-      )
+    case 'UPDATE':
+    case 'TOGGLE':
+      return {
+        ...state,
+        wishes: wishes.map((wish) => {
+          if (wish.id !== action.id) return wish
+          const changes = action.type === 'TOGGLE' ? { isDone: !wish.isDone } : action.updates
+          return { ...wish, ...changes }
+        }),
+      }
 
-    case ACTIONS.UPDATE:
-      return wishes.map(wish =>
-        wish.id === action.id
-          ? { ...wish, ...action.updates }
-          : wish
-      )
-
-    case ACTIONS.DELETE:
-      return wishes.filter(wish => wish.id !== action.id)
+    case 'DELETE':
+      return { ...state, wishes: wishes.filter((wish) => wish.id !== action.id) }
 
     default:
-      return wishes
+      return state
   }
 }

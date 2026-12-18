@@ -1,31 +1,31 @@
 .WishList {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
 }
 
-.WishList>h4 {
-    margin: 0;
-    color: var(--ink);
-    font-size: 20px;
+.WishList > h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 20px;
 }
 
-.WishList>input {
-    justify-self: end;
-    text-align: right;
-    width: 400px;
-    min-width: 0;
-    padding: 9px 12px;
-    color: var(--ink);
-    border: none;
-    background-color: var(--page);
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
+.WishList > input {
+  justify-self: end;
+  text-align: right;
+  width: min(400px, 100%);
+  min-width: 0;
+  padding: 9px 12px;
+  color: var(--ink);
+  border: none;
+  background-color: var(--page);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
 }
 
-.wishs-wrapper {
-    grid-column: 1 / -1;
-    display: grid;
-    gap: 12px;
+.wishes-wrapper {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 12px;
 }

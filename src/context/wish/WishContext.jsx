@@ -1,44 +1,29 @@
-import { createContext, useContext, useEffect, useReducer, useRef } from 'react'
-import { mockData } from './mockData'
+import { useEffect, useReducer } from 'react'
+import { WishContext } from './useWishStore'
 import { wishReducer } from './reduce'
+import { mockData } from './mockData'
 import { loadWishes, saveWishes } from './storage'
-import { createWishActions } from './useWishActions'
 
-const WishContext = createContext(null)
+function initialState() {
+  const wishes = loadWishes() ?? mockData
+  const nextId = wishes.reduce((max, wish) => Math.max(max, wish.id), -1) + 1
+  return { wishes, nextId }
+}
 
 export function WishProvider({ children }) {
-  const [wishes, dispatch] = useReducer(
-    wishReducer,
-    null,
-    () => loadWishes() ?? mockData
-  )
-
-  const idRef = useRef(null)
-
-  if (idRef.current === null) {
-    const maxId = wishes.reduce((max, wish) => Math.max(max, wish.id), -1)
-    idRef.current = maxId + 1
-  }
+  const [{ wishes }, dispatch] = useReducer(wishReducer, null, initialState)
 
   useEffect(() => {
     saveWishes(wishes)
   }, [wishes])
 
-  const actions = createWishActions(dispatch, idRef)
-
-  return (
-    <WishContext.Provider value={{ wishes, ...actions }}>
-      {children}
-    </WishContext.Provider>
-  )
-}
-
-export function useWishStore() {
-  const store = useContext(WishContext)
-
-  if (!store) {
-    throw new Error('useWishStore는 WishProvider 안에서 사용해야 합니다.')
+  const store = {
+    wishes,
+    createWish: (wish) => dispatch({ type: 'CREATE', ...wish, date: Date.now() }),
+    toggleWish: (id) => dispatch({ type: 'TOGGLE', id }),
+    updateWish: (id, updates) => dispatch({ type: 'UPDATE', id, updates }),
+    deleteWish: (id) => dispatch({ type: 'DELETE', id }),
   }
 
-  return store
+  return <WishContext.Provider value={store}>{children}</WishContext.Provider>
 }

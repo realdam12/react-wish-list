@@ -13,13 +13,12 @@
 }
 
 .Editor > button {
-  cursor: pointer;
   border: none;
-  background-color: #38608f;
+  background-color: var(--tag-blue);
   border-radius: 5px;
   color: #fff;
 }
 
-.Editor > .TagInput {
+.Editor > .WishTags {
   grid-column: 1;
 }

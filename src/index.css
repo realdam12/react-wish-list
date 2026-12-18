@@ -1,36 +1,37 @@
 :root {
-    --page: #ffffff;
-    --paper: #fffefa;
-    --ink: #14254b;
-    --muted: #56647c;
-    --blue: #254dc3;
-    --line: #ccd5e6;
+  --page: #ffffff;
+  --paper: #fffefa;
+  --ink: #14254b;
+  --muted: #56647c;
+  --tag-blue: #38608f;
+  --blue: #254dc3;
+  --line: #ccd5e6;
 
-    font-family: "Pretendard", "Malgun Gothic", sans-serif;
-    color: var(--ink);
-    background: var(--page);
+  font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+  color: var(--ink);
+  background: var(--page);
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
+  margin: 0;
+  min-height: 100vh;
 }
 
 button,
 input {
-    font: inherit;
+  font: inherit;
 }
 
 button {
-    cursor: pointer;
+  cursor: pointer;
 }
 
 button:focus-visible,
 input:focus-visible {
-    outline: 3px solid #739aff;
-    outline-offset: 2px;
+  outline: 3px solid #739aff;
+  outline-offset: 2px;
 }

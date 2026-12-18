@@ -9,5 +9,5 @@ createRoot(document.getElementById('root')).render(
     <WishProvider>
       <App />
     </WishProvider>
-  </StrictMode>
+  </StrictMode>,
 )
