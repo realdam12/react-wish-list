@@ -1,11 +1,9 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import './TagInput.css'
 
 export default function TagInput({ editor }) {
-  const input = useRef(null)
-  const [focused, setFocused] = useState(false)
-
-  const active = focused || editor.draft !== ''
+  const [adding, setAdding] = useState(false)
+  const active = adding || editor.draft !== ''
   const hint = editor.tags.length ? '+' : '+ Tag'
 
   return (
@@ -22,39 +20,44 @@ export default function TagInput({ editor }) {
         </span>
       ))}
 
-      <span className={'tag-draft' + (active ? ' tag-chip active' : '')}>
-        {active && <span className="tag-hash">#</span>}
-        <span className="tag-sizer" data-value={editor.draft || (active ? '' : hint)}>
-          <input
-            ref={input}
-            type="text"
-            size={1}
-            aria-label="위시 태그"
-            placeholder={active ? '' : hint}
-            autoComplete="off"
-            value={editor.draft}
-            onChange={e => editor.setDraft(e.target.value)}
-            onKeyDown={editor.onKeyDown}
-            onFocus={() => setFocused(true)}
-            onBlur={() => {
-              setFocused(false)
+      {active ? (
+        <>
+          <label className="tag-chip tag-draft">
+            <span className="tag-hash">#</span>
+            <span className="tag-sizer" data-value={editor.draft}>
+              <input
+                autoFocus
+                type="text"
+                size={1}
+                aria-label="위시 태그"
+                autoComplete="off"
+                value={editor.draft}
+                onChange={e => editor.setDraft(e.target.value)}
+                onKeyDown={editor.onKeyDown}
+                onBlur={() => {
+                  setAdding(false)
+                  editor.commit()
+                }}
+              />
+            </span>
+          </label>
+          <button
+            type="button"
+            className="tag-add"
+            aria-label="태그 추가"
+            onMouseDown={e => {
+              e.preventDefault()
               editor.commit()
             }}
-          />
-        </span>
-      </span>
-
-      {active && (
+          >+</button>
+        </>
+      ) : (
         <button
           type="button"
-          className="tag-plus"
+          className="tag-add"
           aria-label="태그 추가"
-          onMouseDown={e => {
-            e.preventDefault()
-            editor.commit()
-            input.current.focus()
-          }}
-        >+</button>
+          onClick={() => setAdding(true)}
+        >{hint}</button>
       )}
     </div>
   )

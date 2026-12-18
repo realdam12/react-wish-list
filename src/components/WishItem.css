@@ -108,7 +108,7 @@
     background: rgb(255 255 255 / 18%);
 }
 
-.WishItem .content-wrap input,
+.WishItem .content-wrap > input,
 .WishItem input.date {
     width: 100%;
     min-width: 0;

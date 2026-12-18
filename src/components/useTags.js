@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 const clean = s => s.trim().replace(/^#+/, '').trim()
 
 export default function useTags() {
   const [tags, setTags] = useState([])
   const [draft, setDraft] = useState('')
+  const cancelled = useRef(false)
 
   const pending = draft.split(',').map(clean).filter(Boolean)
   const value = [...new Set([...tags, ...pending])]
@@ -15,6 +16,11 @@ export default function useTags() {
   }
 
   function commit() {
+    if (cancelled.current) {
+      cancelled.current = false
+      setDraft('')
+      return
+    }
     if (pending.length) reset(value)
     else setDraft('')
   }
@@ -29,6 +35,7 @@ export default function useTags() {
       e.preventDefault()
       commit()
     } else if (e.key === 'Escape') {
+      cancelled.current = true
       setDraft('')
       e.target.blur()
     } else if (e.key === 'Backspace' && !draft && !e.repeat) {
