@@ -20,17 +20,28 @@ function useTags(initialTags = []) {
     setTags((prev) => prev.filter((_, i) => i !== index))
   }
 
-  return { tags, draft, setDraft, value, reset, commit: () => reset(value), remove }
+  return {
+    tags,
+    draft,
+    setDraft,
+    value,
+    reset,
+    commit: () => reset(value),
+    choose: (tag) => reset([...tags, tag]),
+    remove,
+  }
 }
 
 export default function useWishEditor(wish = {}) {
   const [content, setContent] = useState(wish.content ?? '')
   const editor = useTags(wish.tags)
+  const [dueDate, setDueDate] = useState(wish.dueDate ?? '')
   const text = content.trim()
 
   function clear() {
     setContent('')
     editor.reset()
+    setDueDate('')
   }
 
   return {
@@ -40,7 +51,9 @@ export default function useWishEditor(wish = {}) {
       onChange: (e) => setContent(e.target.value),
     },
     editor,
-    value: text ? { content: text, tags: editor.value } : null,
+    dueDate,
+    setDueDate,
+    value: text ? { content: text, tags: editor.value, dueDate } : null,
     clear,
   }
 }

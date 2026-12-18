@@ -19,7 +19,7 @@ export function WishProvider({ children }) {
 
   const store = {
     wishes,
-    createWish: (wish) => dispatch({ type: 'CREATE', ...wish, date: Date.now() }),
+    createWish: (wish) => dispatch({ type: 'CREATE', wish: { ...wish, date: Date.now() } }),
     toggleWish: (id) => dispatch({ type: 'TOGGLE', id }),
     updateWish: (id, updates) => dispatch({ type: 'UPDATE', id, updates }),
     deleteWish: (id) => dispatch({ type: 'DELETE', id }),

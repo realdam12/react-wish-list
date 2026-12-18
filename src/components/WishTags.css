@@ -1,4 +1,5 @@
 .WishTags {
+  position: relative;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -32,12 +33,12 @@
   overflow-wrap: anywhere;
 }
 
-.tag-chip button {
+.tag-chip > button {
   line-height: 1;
   opacity: 0.6;
 }
 
-.tag-chip button:hover {
+.tag-chip > button:hover {
   color: #a83824;
   opacity: 1;
 }
@@ -51,7 +52,7 @@
 }
 .tag-sizer {
   position: relative;
-  min-width: 0;
+  min-width: 5px;
 }
 
 .tag-sizer::after {
@@ -90,4 +91,49 @@
 
 .WishTags .tag-add:hover {
   color: var(--tag-blue);
+}
+.WishTags .filterTag {
+  line-height: 18px;
+  padding: 5px 12px;
+  color: var(--tag-blue);
+  background: #eef4ff;
+  border-radius: 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.WishTags .filterTag:hover,
+.WishTags .filterTag[aria-pressed='true'] {
+  color: white;
+  background: var(--blue);
+}
+
+.suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  width: min(170px, calc(100vw - 48px));
+  background: white;
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 9px;
+  box-shadow: 0 7px 24px #152b5424;
+}
+.WishTags .suggest button {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.WishTags .suggest button:hover,
+.WishTags .suggest button[aria-selected='true'] {
+  color: var(--blue);
+  background: #edf3ff;
 }

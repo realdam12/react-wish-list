@@ -1,10 +1,11 @@
+import DueDate from './DueDate'
 import { useRef } from 'react'
 import { useWishStore } from '../context/wish/useWishStore'
 import WishTags from './WishTags'
-import useWishEditor from './useWishEditor'
+import useWishEditor from '../hooks/useWishEditor'
 import './WishEditor.css'
 
-export default function WishEditor() {
+export default function WishEditor({ today }) {
   const { createWish } = useWishStore()
   const inputRef = useRef(null)
   const form = useWishEditor()
@@ -21,8 +22,13 @@ export default function WishEditor() {
   return (
     <form className="Editor" onSubmit={onSubmit}>
       <input ref={inputRef} {...form.fields} placeholder="새로운 Wish..." />
-      <button type="submit">+ 추가</button>
-      <WishTags editor={form.editor} />
+      <button type="submit">
+        <span aria-hidden="true">+</span> 추가
+      </button>
+      <div className="entryTools">
+        <WishTags editor={form.editor} />
+        <DueDate form={form} today={today} />
+      </div>
     </form>
   )
 }

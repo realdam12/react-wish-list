@@ -3,8 +3,7 @@ export function wishReducer(state, action) {
 
   switch (action.type) {
     case 'CREATE': {
-      const { content, tags, date } = action
-      const wish = { id: nextId, content, tags, date, isDone: false }
+      const wish = { ...action.wish, id: nextId, isDone: false }
       return { wishes: [wish, ...wishes], nextId: nextId + 1 }
     }
 

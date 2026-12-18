@@ -4,28 +4,58 @@
   align-items: center;
   gap: 14px;
 }
-
-.WishList > h4 {
+.WishList h2 {
   margin: 0;
-  color: var(--ink);
-  font-size: 20px;
+  font: 800 23px Arial;
+  letter-spacing: -0.04em;
 }
-
-.WishList > input {
+.WishList h2 span {
+  color: var(--blue);
+  font-size: 16px;
+  margin-left: 3px;
+}
+.search {
   justify-self: end;
-  text-align: right;
-  width: min(400px, 100%);
-  min-width: 0;
-  padding: 9px 12px;
-  color: var(--ink);
-  border: none;
-  background-color: var(--page);
+  width: min(204px, 100%);
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  padding: 7px 3px;
 }
-
+.search input {
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  font-size: 14px;
+  outline: none;
+  color: var(--ink);
+}
+.search:focus-within {
+  border-color: var(--blue);
+}
+.clearFilter {
+  grid-column: 1/-1;
+  justify-self: start;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 13px;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
 .wishes-wrapper {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+.wishes-wrapper p {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
 }
