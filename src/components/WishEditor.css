@@ -14,7 +14,7 @@
 
 .Editor > button {
   border: none;
-  background-color: var(--tag-blue);
+  background-color: var(--blue);
   border-radius: 5px;
   color: #fff;
 }
