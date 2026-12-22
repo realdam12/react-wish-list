@@ -1,22 +1,22 @@
 import DueDate from './DueDate'
-import { useRef } from 'react'
+import { useRef, type FormEvent } from 'react'
 import { useWishStore } from '../context/wish/useWishStore'
 import WishTags from './WishTags'
 import useWishEditor from '../hooks/useWishEditor'
 import './WishEditor.css'
 
-export default function WishEditor({ today }) {
+export default function WishEditor({ today }: { today: string }) {
   const { createWish } = useWishStore()
-  const inputRef = useRef(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const form = useWishEditor()
 
-  function onSubmit(e) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (form.value) {
       createWish(form.value)
       form.clear()
     }
-    inputRef.current.focus()
+    inputRef.current?.focus()
   }
 
   return (

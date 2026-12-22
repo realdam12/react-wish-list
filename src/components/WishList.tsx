@@ -3,7 +3,7 @@ import { useWishStore } from '../context/wish/useWishStore'
 import WishItem from './WishItem'
 import './WishList.css'
 
-export default function WishList({ today }) {
+export default function WishList({ today }: { today: string }) {
   const { wishes } = useWishStore()
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('')

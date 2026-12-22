@@ -1,11 +1,17 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import type { Wish } from '../type'
 import { useWishStore } from '../context/wish/useWishStore'
 import useWishEditor from '../hooks/useWishEditor'
 import WishTags from './WishTags'
 import { localDate, countdown } from '../utils/dates'
 import './WishItem.css'
 
-function EditWish({ wish, finish }) {
+type EditWishProps = { wish: Wish; finish: () => void }
+type WishRowProps = { wish: Wish; editing?: boolean; children: ReactNode; stub: ReactNode }
+type TicketDatesProps = { wish: Wish; today: string }
+type WishItemProps = TicketDatesProps & { filter: string; onFilter: (tag: string) => void }
+
+function EditWish({ wish, finish }: EditWishProps) {
   const { updateWish } = useWishStore()
   const form = useWishEditor(wish)
   const [date, setDate] = useState(() => localDate(wish.date))
@@ -58,7 +64,7 @@ function EditWish({ wish, finish }) {
   )
 }
 
-function WishRow({ wish, editing, children, stub }) {
+function WishRow({ wish, editing, children, stub }: WishRowProps) {
   const { toggleWish } = useWishStore()
   return (
     <article className={'WishItem' + (editing ? ' editing' : wish.isDone ? ' isDone' : '')}>
@@ -76,7 +82,7 @@ function WishRow({ wish, editing, children, stub }) {
   )
 }
 
-function TicketDates({ wish, today }) {
+function TicketDates({ wish, today }: TicketDatesProps) {
   const { updateWish } = useWishStore()
   const created = localDate(wish.date)
   const day = wish.dueDate && countdown(wish.dueDate, today)
@@ -106,7 +112,7 @@ function TicketDates({ wish, today }) {
   )
 }
 
-export default function WishItem({ wish, today, filter, onFilter }) {
+export default function WishItem({ wish, today, filter, onFilter }: WishItemProps) {
   const [editing, setEditing] = useState(false)
   const { deleteWish } = useWishStore()
   if (editing) return <EditWish wish={wish} finish={() => setEditing(false)} />

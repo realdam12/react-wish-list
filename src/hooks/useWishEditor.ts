@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, type ChangeEvent } from 'react'
+import type { WishDraft } from '../type'
 import { cleanTag } from '../utils/tags'
 
-function useTags(initialTags = []) {
+function useTags(initialTags: string[] = []) {
   const [tags, setTags] = useState(initialTags)
   const [draft, setDraft] = useState('')
 
@@ -9,12 +10,12 @@ function useTags(initialTags = []) {
   const pending = draft.split(',').map(cleanTag).filter(Boolean)
   const value = [...new Set([...tags, ...pending])]
 
-  function reset(next = []) {
+  function reset(next: string[] = []) {
     setTags(next)
     setDraft('')
   }
 
-  function remove(index) {
+  function remove(index: number) {
     setTags((prev) => prev.filter((_, i) => i !== index))
   }
 
@@ -25,12 +26,15 @@ function useTags(initialTags = []) {
     value,
     reset,
     commit: () => reset(value),
-    choose: (tag) => reset([...tags, tag]),
+    choose: (tag: string) => reset([...tags, tag]),
     remove,
   }
 }
 
-export default function useWishEditor(wish = {}) {
+export type TagEditor = ReturnType<typeof useTags>
+export type WishEditorForm = ReturnType<typeof useWishEditor>
+
+export default function useWishEditor(wish: Partial<WishDraft> = {}) {
   const [content, setContent] = useState(wish.content ?? '')
   const editor = useTags(wish.tags)
   const [dueDate, setDueDate] = useState(wish.dueDate ?? '')
@@ -46,7 +50,7 @@ export default function useWishEditor(wish = {}) {
     fields: {
       'aria-label': '위시 내용',
       value: content,
-      onChange: (e) => setContent(e.target.value),
+      onChange: (e: ChangeEvent<HTMLInputElement>) => setContent(e.target.value),
     },
     editor,
     dueDate,

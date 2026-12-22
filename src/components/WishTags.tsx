@@ -1,7 +1,12 @@
+import type { TagEditor } from '../hooks/useWishEditor'
 import TagInput from './TagInput'
 import './WishTags.css'
 
-export default function WishTags({ tags = [], editor, filter, onFilter }) {
+type WishTagsProps =
+  | { editor: TagEditor; tags?: never; filter?: never; onFilter?: never }
+  | { editor?: never; tags: string[]; filter: string; onFilter: (tag: string) => void }
+
+export default function WishTags({ tags = [], editor, filter, onFilter }: WishTagsProps) {
   if (!editor && !tags.length) return null
   return (
     <div className="WishTags">
@@ -30,7 +35,7 @@ export default function WishTags({ tags = [], editor, filter, onFilter }) {
             className="tag-chip filterTag"
             title={filter === tag ? '태그 필터 해제' : '#' + tag + ' 위시만 보기'}
             aria-pressed={filter === tag}
-            onClick={() => onFilter(filter === tag ? '' : tag)}
+            onClick={() => onFilter?.(filter === tag ? '' : tag)}
           >
             # {tag}
           </button>

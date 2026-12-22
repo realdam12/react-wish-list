@@ -1,8 +1,9 @@
-import { useId, useState } from 'react'
+import type { TagEditor } from '../hooks/useWishEditor'
+import { useId, useState, type KeyboardEvent } from 'react'
 import { useWishStore } from '../context/wish/useWishStore'
 import { suggestedTags } from '../utils/tags'
 
-export default function TagInput({ editor }) {
+export default function TagInput({ editor }: { editor: TagEditor }) {
   const { wishes } = useWishStore()
   const [adding, setAdding] = useState(false)
   const [suggesting, setSuggesting] = useState(true)
@@ -10,13 +11,13 @@ export default function TagInput({ editor }) {
   const id = useId()
   const options = adding && suggesting ? suggestedTags(wishes, editor.tags, editor.draft) : []
   const selected = options[cursor]
-  function commit(tag) {
+  function commit(tag?: string) {
     setSuggesting(false)
     if (tag) editor.choose(tag)
     else editor.commit()
     setCursor(-1)
   }
-  function handleKeyDown(e) {
+  function handleKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.nativeEvent.isComposing || e.keyCode === 229) return
     if (e.key === 'Escape') {
       editor.setDraft('')

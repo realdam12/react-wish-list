@@ -1,6 +1,7 @@
+import type { WishEditorForm } from '../hooks/useWishEditor'
 import { countdown } from '../utils/dates'
 
-export default function DueDate({ form, today }) {
+export default function DueDate({ form, today }: { form: WishEditorForm; today: string }) {
   return (
     <div className="dueField">
       <label title={form.dueDate || undefined}>

@@ -1,16 +1,21 @@
-# React + Vite
+# Wish List · TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript로 구현한 위시리스트입니다.
 
-Currently, two official plugins are available:
+## 실행
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `npm ci` — 의존성 설치
+- `npm run dev` — 개발 서버
+- `npm run check` — TypeScript 타입 검사
+- `npm run lint` — Oxlint 검사
+- `npm run build` — 타입 검사 후 배포 빌드
 
-## React Compiler
+## 구조
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/type.ts`: Wish, WishDraft, WishUpdate, WishState
+- `src/context/wish/`: 타입이 지정된 Context, 액션, 리듀서, 저장 로직
+- `src/components/`: 목록, 추가 및 수정, 태그 자동완성, 달성률
+- `src/hooks/`: 입력 폼 상태 및 날짜 갱신
+- `src/utils/`: 날짜와 태그 계산
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+기존 CSS와 localStorage 키(`wish-list-local-v1`)는 유지합니다. 기존 위시 중 목표일 값이 없는 항목은 빈 문자열로 처리합니다.

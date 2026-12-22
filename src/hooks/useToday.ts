@@ -4,7 +4,7 @@ import { localDate } from '../utils/dates'
 export function useToday() {
   const [today, setToday] = useState(() => localDate())
   useEffect(() => {
-    let timer
+    let timer: ReturnType<typeof setTimeout> | undefined
     function refresh() {
       clearTimeout(timer)
       setToday(localDate())

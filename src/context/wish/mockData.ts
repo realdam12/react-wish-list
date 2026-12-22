@@ -1,8 +1,9 @@
+import type { Wish } from '../../type'
 import { localDate } from '../../utils/dates'
 
 const createdAt = Date.now()
 
-export const mockData = [
+export const mockData: Wish[] = [
   {
     id: 0,
     content: '예시',
