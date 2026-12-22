@@ -1,6 +1,0 @@
-export const ACTIONS = {
-  CREATE: 'CREATE',
-  TOGGLE: 'TOGGLE',
-  UPDATE: 'UPDATE',
-  DELETE: 'DELETE',
-}
