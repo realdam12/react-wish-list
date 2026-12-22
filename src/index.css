@@ -36,3 +36,12 @@ input:focus-visible {
   outline: 3px solid #739aff;
   outline-offset: 2px;
 }
+
+.date-picker-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

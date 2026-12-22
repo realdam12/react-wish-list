@@ -5,9 +5,11 @@ export function localDate(time = Date.now()) {
     .join('-')
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000
+
 export function countdown(dueDate, today) {
-  // 두 날짜를 같은 시간대의 자정으로 변환해 날짜 차이만 계산합니다.
-  const days = Math.round((Date.parse(dueDate) - Date.parse(today)) / 86400000)
+  // 날짜 문자열을 UTC 자정으로 계산해 시간대와 관계없이 날짜 차이를 구합니다.
+  const days = Math.round((Date.parse(dueDate) - Date.parse(today)) / DAY_MS)
   if (!Number.isFinite(days)) return ''
   if (days === 0) return 'D-Day'
   return days > 0 ? 'D-' + days : 'D+' + Math.abs(days)

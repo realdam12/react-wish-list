@@ -1,5 +1,19 @@
 import { countdown } from '../utils/dates'
 
+export function DateInput({ value, onChange, label, overlay = false, title }) {
+  return (
+    <input
+      type="date"
+      className={overlay ? 'date-picker-overlay' : 'date'}
+      aria-label={label}
+      title={title}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      onClick={overlay ? (e) => e.currentTarget.showPicker?.() : undefined}
+    />
+  )
+}
+
 export default function DueDate({ form, today }) {
   return (
     <div className="dueField">
@@ -20,13 +34,7 @@ export default function DueDate({ form, today }) {
         <span aria-live="polite">
           {form.dueDate ? countdown(form.dueDate, today) : '목표일 설정'}
         </span>
-        <input
-          type="date"
-          aria-label="목표일"
-          value={form.dueDate}
-          onChange={(e) => form.setDueDate(e.target.value)}
-          onClick={(e) => e.currentTarget.showPicker?.()}
-        />
+        <DateInput overlay label="목표일" value={form.dueDate} onChange={form.setDueDate} />
       </label>
       {form.dueDate && (
         <button aria-label="목표일 지우기" type="button" onClick={() => form.setDueDate('')}>

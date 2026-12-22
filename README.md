@@ -1,16 +1,26 @@
-# React + Vite
+# Wish List · JavaScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React와 JavaScript로 구현한 위시리스트입니다.
 
-Currently, two official plugins are available:
+## 주요 기능
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 위시 추가, 수정, 삭제 및 달성률 표시
+- 태그 입력, 자동완성, 태그 필터 및 검색
+- 목표일 D-Day 계산과 작성일 관리
+- localStorage를 이용한 위시 목록 저장
 
-## React Compiler
+## 실행
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `npm ci` — 의존성 설치
+- `npm run dev` — 개발 서버
+- `npm run lint` — Oxlint 검사
+- `npm run build` — 배포 빌드
 
-## Expanding the Oxlint configuration
+## 파일 구조
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `src/components/` — 위시 추가, 목록, 수정, 태그, 날짜 UI
+- `src/context/wish/` — Context, 리듀서, 초기 데이터, 저장 로직
+- `src/hooks/` — 폼 상태 및 날짜 갱신
+- `src/utils/` — 태그 및 날짜 처리
+
+기존 localStorage 키(`wish-list-local-v1`)를 사용합니다.

@@ -12,8 +12,7 @@ export default function TagInput({ editor }) {
   const selected = options[cursor]
   function commit(tag) {
     setSuggesting(false)
-    if (tag) editor.choose(tag)
-    else editor.commit()
+    editor.commit(tag)
     setCursor(-1)
   }
   function handleKeyDown(e) {

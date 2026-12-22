@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useWishStore } from '../context/wish/useWishStore'
 import useWishEditor from '../hooks/useWishEditor'
 import WishTags from './WishTags'
+import { DateInput } from './DueDate'
 import { localDate, countdown } from '../utils/dates'
 import './WishItem.css'
 
@@ -9,8 +10,10 @@ function EditWish({ wish, finish }) {
   const { updateWish } = useWishStore()
   const form = useWishEditor(wish)
   const [date, setDate] = useState(() => localDate(wish.date))
+  const canSave = Boolean(form.value && date)
+
   function save() {
-    if (!form.value || !date) return
+    if (!canSave) return
     updateWish(wish.id, {
       ...form.value,
       date: date === localDate(wish.date) ? wish.date : new Date(date + 'T00:00:00').getTime(),
@@ -23,26 +26,17 @@ function EditWish({ wish, finish }) {
       editing
       stub={
         <>
-          <input
-            type="date"
-            className="date"
-            aria-label="목표일"
+          <DateInput
+            label="목표일"
             title="목표일"
             value={form.dueDate}
-            onChange={(e) => form.setDueDate(e.target.value)}
+            onChange={form.setDueDate}
           />
-          <input
-            type="date"
-            className="date"
-            aria-label="작성일"
-            title="작성일"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-          />
+          <DateInput label="작성일" title="작성일" value={date} onChange={setDate} />
           <button
             onMouseDown={(e) => e.preventDefault()}
             onClick={save}
-            disabled={!form.value || !date}
+            disabled={!canSave}
           >
             저장
           </button>
@@ -88,13 +82,12 @@ function TicketDates({ wish, today }) {
       ) : (
         <label className="setGoal">
           목표일 설정
-          <input
-            type="date"
-            aria-label="목표일 설정"
+          <DateInput
+            overlay
+            label="목표일 설정"
             value=""
-            onClick={(e) => e.currentTarget.showPicker?.()}
-            onChange={(e) => {
-              if (e.target.value) updateWish(wish.id, { dueDate: e.target.value })
+            onChange={(dueDate) => {
+              if (dueDate) updateWish(wish.id, { dueDate })
             }}
           />
         </label>

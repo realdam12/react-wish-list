@@ -24,8 +24,7 @@ function useTags(initialTags = []) {
     setDraft,
     value,
     reset,
-    commit: () => reset(value),
-    choose: (tag) => reset([...tags, tag]),
+    commit: (tag) => reset(tag ? [...new Set([...tags, tag])] : value),
     remove,
   }
 }
